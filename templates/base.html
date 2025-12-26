@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ personal_info.name }} - Personal Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 主滚动容器 -->
+    <div class="main-scroll-container">
+        <div class="content-wrapper">
+            <!-- 左侧边栏导航 -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <!-- 头像 -->
+                    <div class="avatar-section">
+                        <img src="{{ url_for('static', filename=personal_info.avatar) }}" alt="{{ personal_info.name }}" class="avatar">
+                        <div class="avatar-content">
+                            <div class="site-title">{{ personal_info.name }}</div>
+                            <p class="subtitle">{{ personal_info.description }}</p>
+                        </div>
+                    </div>
+
+                    <!-- 导航链接 -->
+                    <nav class="sidebar-links">
+                        <a href="{{ url_for('index') }}">
+                            <i class="fas fa-home"></i>
+                            Blog
+                        </a>
+                        <a href="{{ url_for('about') }}">
+                            <i class="fas fa-user"></i>
+                            About
+                        </a>
+                        <a href="{{ url_for('contact') }}">
+                            <i class="fas fa-envelope"></i>
+                            Contact
+                        </a>
+                    </nav>
+
+                    <!-- 邮件订阅 -->
+                    <div class="newsletter">
+                        <p>I write about ML, Web Dev, and more topics. <strong>Subscribe to get new posts by email!</strong></p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="example@domain.com" required>
+                            <button type="submit">SUBMIT</button>
+                        </form>
+                    </div>
+
+                    <!-- 社交媒体链接 - 紧跟在邮件订阅后面 -->
+                    <div class="social-links">
+                        <a href="{{ social_links.github }}" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="{{ social_links.wechat_send }}" target="_blank" class="social-link">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="{{ social_links.email_send }}" class="social-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 右侧主内容区域 -->
+            <main class="main-content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

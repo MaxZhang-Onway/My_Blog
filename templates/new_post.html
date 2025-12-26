@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}New Post - {{ personal_info.name }}{% endblock %}
+
+{% block content %}
+<div class="edit-container">
+    <h1>Create New Post</h1>
+
+    <form method="POST" action="{{ url_for('admin_save') }}" class="edit-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" value="{{ today }}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" placeholder="e.g., Technology, Life">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" rows="3" placeholder="Brief summary of the post"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="20" required placeholder="Write your post content here..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i> Save Post
+            </button>
+            <a href="{{ url_for('admin_index') }}" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

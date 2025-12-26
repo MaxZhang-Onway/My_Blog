@@ -1,0 +1,913 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* 禁止默认滚动 */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+/* 主滚动容器 */
+.main-scroll-container {
+    height: 100vh;
+    overflow-y: auto; /* 整个页面一个滚动条 */
+    display: flex;
+}
+
+/* 主要内容布局 */
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    background: #fafafa;
+    padding: 70px 60px;
+    border-right: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.sidebar-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 340px;
+}
+
+/* 头像样式 */
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #eaeaea;
+    margin-bottom: 25px;
+}
+
+.site-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+/* 导航链接样式 */
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 17px;
+    padding: 12px 0;
+    border-radius: 0;
+    transition: color 0.2s ease;
+}
+
+.sidebar-links a:hover {
+    color: #007acc;
+}
+
+.sidebar-links a i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+    color: #888;
+}
+
+/* 邮件订阅样式 */
+.newsletter {
+    width: 100%;
+    margin-bottom: 40px; /* 在邮件订阅和社交媒体之间留空间 */
+}
+
+.newsletter p {
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.subscribe-form {
+    margin-bottom: 15px;
+}
+
+.subscribe-form input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+    background: #fff;
+}
+
+.subscribe-form input:focus {
+    outline: none;
+    border-color: #999;
+}
+
+.subscribe-form button {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.subscribe-form button:hover {
+    background: #333;
+}
+
+.form-note {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+}
+
+/* 社交媒体链接样式 - 紧跟在邮件订阅后面 */
+.social-links {
+    display: flex;
+    gap: 16px;
+    margin: 0; /* 移除自动底部定位 */
+    padding: 20px 0;
+    justify-content: center;
+    border-top: 1px solid #f0f0f0;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: transparent;
+    color: #666;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #eaeaea;
+    font-size: 18px;
+}
+
+.social-link:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* 主内容区域样式 - 修复布局 */
+.main-content {
+    padding: 70px 80px;
+    background: #fff;
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* 通用标题样式 */
+.main-content h1 {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #000;
+    line-height: 1.3;
+}
+
+/* 文章列表样式 */
+.posts-list {
+    margin-top: 10px;
+}
+
+.post {
+    margin-bottom: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #f0f0f0;
+    max-width: 100%; /* 确保不限制宽度 */
+}
+
+.post:last-child {
+    border-bottom: none;
+}
+
+.post h2 {
+    margin-bottom: 18px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000;
+}
+
+.post-title-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.post-title-link:hover {
+    color: #007acc;
+}
+
+.post-meta {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.post-meta .category {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: #888;
+}
+
+.post p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.read-more {
+    color: #007acc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.read-more:hover {
+    color: #005a9e;
+    text-decoration: underline;
+}
+
+/* 文章详情页样式 */
+.post-detail {
+    max-width: 780px;
+}
+
+.post-header {
+    margin-bottom: 50px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 40px;
+}
+
+.post-header h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    color: #000;
+}
+
+.post-content {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.post-content p {
+    margin-bottom: 25px;
+}
+
+.post-content h2 {
+    font-size: 28px;
+    margin: 45px 0 25px 0;
+    font-weight: 600;
+    color: #000;
+}
+
+.post-content ul, .post-content ol {
+    margin: 25px 0;
+    padding-left: 25px;
+}
+
+.post-content li {
+    margin-bottom: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 50px;
+    color: #007acc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #005a9e;
+}
+
+/* 关于页面样式 */
+.about-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.about-content h2 {
+    margin: 45px 0 25px 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: #000;
+}
+
+.projects-list {
+    list-style: none;
+}
+
+.projects-list li {
+    margin-bottom: 20px;
+    padding-left: 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.projects-list strong {
+    color: #000;
+    font-weight: 600;
+}
+
+/* 联系页面样式 */
+.contact-intro {
+    margin-bottom: 40px;
+}
+
+.contact-intro p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 0;
+}
+
+.contact-section {
+    margin-bottom: 50px;
+}
+
+.contact-section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #000;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.contact-form {
+    max-width: 100%;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+/* 联系页面其他联系方式样式 - 并排布局 */
+.contact-methods-simple {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* 将div改为a标签，保持原有样式 */
+.contact-method-simple {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    background: #fafafa;
+    transition: all 0.2s ease;
+    text-decoration: none; /* 移除下划线 */
+    color: inherit; /* 继承文字颜色 */
+    cursor: pointer; /* 手型光标 */
+}
+
+.contact-method-simple:hover {
+    border-color: #ddd;
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-decoration: none; /* 确保悬停时也没有下划线 */
+    color: inherit; /* 确保悬停时文字颜色不变 */
+}
+
+/* 图标样式保持不变 */
+.contact-method-simple .contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease;
+}
+
+/* 移除单独的图标悬停效果，因为整个div已经有悬停效果了 */
+/* .contact-method-simple .contact-icon:hover {
+    background: #007acc;
+    color: white;
+    transform: translateY(-1px);
+} */
+
+.contact-method-simple .contact-info {
+    flex: 1;
+}
+
+.contact-method-simple h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+/* 将链接样式改为span，因为外层已经是a标签了 */
+.contact-method-simple .contact-link {
+    color: #007acc;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.contact-method-simple .contact-text {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* 微信提示文字 */
+.wechat-tip {
+    font-size: 12px;
+    color: #999;
+    margin: 5px 0 0 0;
+    font-style: italic;
+}
+
+/* 微信图标特殊样式 */
+.contact-method-simple .wechat-icon {
+    background: #f8f9fa;
+    color: #666;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .contact-methods-simple {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .content-wrapper {
+        grid-template-columns: 420px 1fr;
+    }
+
+    .sidebar {
+        padding: 60px 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .content-wrapper {
+        grid-template-columns: 380px 1fr;
+    }
+
+    .sidebar {
+        padding: 50px 40px;
+    }
+
+    .main-content {
+        padding: 50px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-scroll-container {
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 40px 30px;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 40px 30px;
+    }
+
+    .main-content h1 {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .post h2 {
+        font-size: 26px;
+    }
+}
+/* 后台管理样式 */
+.admin-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.admin-container h1 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* 新建按钮 */
+.new-post-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #007bff;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 30px;
+    transition: background 0.3s;
+}
+
+.new-post-btn:hover {
+    background: #0056b3;
+}
+
+/* 文章列表 */
+.posts-list {
+    margin-top: 20px;
+}
+
+.post-item {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.post-info {
+    flex: 1;
+}
+
+.post-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.post-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.post-meta .status {
+    font-weight: 600;
+}
+
+.post-meta .deleted {
+    color: #dc3545;
+}
+
+.summary {
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 操作按钮 */
+.post-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.btn-edit, .btn-delete, .btn-restore {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-edit {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-restore {
+    background: #28a745;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #138496;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+.btn-restore:hover {
+    background: #218838;
+}
+
+.no-posts {
+    text-align: center;
+    padding: 50px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.no-posts p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 编辑表单 */
+.edit-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.edit-container h1 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.edit-form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    font-family: inherit;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn-save {
+    padding: 12px 24px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-save:hover {
+    background: #0056b3;
+}
+
+.btn-cancel {
+    padding: 12px 24px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cancel:hover {
+    background: #545b62;
+}
+
+/* 对话框 */
+.dialog {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.dialog-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.dialog-content h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.dialog-content p {
+    margin: 0 0 25px 0;
+    color: #666;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-confirm, .btn-cancel {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-confirm {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-confirm:hover {
+    background: #c82333;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #545b62;
+}

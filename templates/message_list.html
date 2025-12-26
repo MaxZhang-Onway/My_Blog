@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Latest Messages</h1>
+<div class="posts-list">
+    {% for post in posts %}
+    <article class="post">
+        <h2>{{ post.name }}</h2>
+        <div class="post-meta">
+            <span class="date">{{ post.date }}</span>
+            <span class="category">{{ post.email }}</span>
+        </div>
+        <p>{{ post.content }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

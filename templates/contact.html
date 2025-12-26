@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Contact me</h1>
+<div class="contact-content">
+    <div class="contact-intro">
+        <p>If there's any question or advice, it will be welcome to contact me</p>
+
+        <!-- 显示Flash消息 -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- 联系表单部分 -->
+    <div class="contact-section">
+        <h2>Send a message</h2>
+        <!-- 重要：添加method和action属性 -->
+        <form class="contact-form" method="POST" action="{{ url_for('contact') }}">
+            <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required
+                       value="{{ request.form.name if request.form }}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required
+                       value="{{ request.form.email if request.form }}">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Text *</label>
+                <textarea id="message" name="message" rows="6" required>{{ request.form.message if request.form }}</textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+    <!-- 其他联系方式部分 -->
+    <div class="contact-section">
+        <h2>Other Contact Info</h2>
+        <div class="contact-methods-simple">
+            <!-- 邮箱 -->
+            <a href="mailto:{{ social_links.email }}" class="contact-method-simple">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-info">
+                    <h3>Email</h3>
+                    <span class="contact-text">{{ social_links.email }}</span>
+                </div>
+            </a>
+
+            <!-- 微信 -->
+            <a href="{{ social_links.wechat_send }}" class="contact-method-simple">
+                <div class="contact-icon wechat-icon">
+                    <i class="fab fa-weixin"></i>
+                </div>
+                <div class="contact-info">
+                    <h3>Wechat</h3>
+                    <span class="contact-text">{{ social_links.wechat }}</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Flash消息样式 */
+.flash-message {
+    padding: 12px 20px;
+    margin: 20px 0;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.flash-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash-message.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+</style>
+{% endblock %}

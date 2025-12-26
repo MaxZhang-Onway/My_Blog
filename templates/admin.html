@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - {{ personal_info.name }}{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <h1>Blog Management</h1>
+
+    <!-- 新建文章按钮 -->
+    <a href="{{ url_for('admin_new') }}" class="new-post-btn">
+        <i class="fas fa-plus"></i> New Post
+    </a>
+
+    <!-- 文章列表 -->
+    <div class="posts-list">
+        {% for post in posts %}
+        <div class="post-item">
+            <div class="post-info">
+                <h3>{{ post.title }}</h3>
+                <div class="post-meta">
+                    <span class="date">{{ post.date }}</span>
+                    <span class="category">{{ post.category or 'Uncategorized' }}</span>
+                    {% if post.is_deleted %}
+                    <span class="status deleted">Deleted</span>
+                    {% endif %}
+                </div>
+                <p class="summary">{{ post.summary }}</p>
+            </div>
+
+            <div class="post-actions">
+                {% if not post.is_deleted %}
+                <a href="{{ url_for('admin_edit', post_id=post.id) }}" class="btn-edit">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <button onclick="confirmDelete({{ post.id }})" class="btn-delete">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                {% else %}
+                <button onclick="restorePost({{ post.id }})" class="btn-restore">
+                    <i class="fas fa-trash-restore"></i> Restore
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="no-posts">
+            <p>No posts found</p>
+            <a href="{{ url_for('admin_new') }}" class="new-post-btn">
+                <i class="fas fa-plus"></i> Create Your First Post
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 删除确认对话框 -->
+<div id="delete-dialog" class="dialog" style="display: none;">
+    <div class="dialog-content">
+        <h3>Confirm Delete</h3>
+        <p>Are you sure you want to delete this post?</p>
+        <div class="dialog-actions">
+            <button onclick="closeDialog()" class="btn-cancel">Cancel</button>
+            <button onclick="performDelete()" class="btn-confirm">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentPostId = null;
+
+function confirmDelete(postId) {
+    currentPostId = postId;
+    document.getElementById('delete-dialog').style.display = 'block';
+}
+
+function closeDialog() {
+    document.getElementById('delete-dialog').style.display = 'none';
+    currentPostId = null;
+}
+
+function performDelete() {
+    if (currentPostId) {
+        // 跳转到删除路由
+        window.location.href = `/admin/delete/${currentPostId}`;
+    }
+}
+
+function restorePost(postId) {
+    if (confirm('Restore this post?')) {
+        window.location.href = `/admin/restore/${postId}`;
+    }
+}
+</script>
+{% endblock %}
